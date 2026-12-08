@@ -1,0 +1,1508 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda Comercial</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23c2698a'/%3E%3Cpath d='M16 24s-7-4.5-7-9.2A3.9 3.9 0 0 1 16 12a3.9 3.9 0 0 1 7 2.8C23 19.5 16 24 16 24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema:#fdf9f8;
+    --panel:#ffffff;
+    --panel-2:#fdf6f7;
+    --tinta:#41303a;
+    --tinta-suave:#8d7a83;
+    --borde:#f2e6ea;
+    --borde-fuerte:#e8d5db;
+    --rosa:#c2698a;
+    --rosa-claro:#fbeef2;
+    --sombra:0 1px 2px rgba(139,96,116,.05), 0 8px 24px rgba(139,96,116,.07);
+    --sombra-alta:0 18px 50px rgba(93,58,74,.18);
+    --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+    --sans:"Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+
+    --e1:#a894b0;  /* Por contactar    - malva  */
+    --e2:#8aa5c9;  /* Contactado       - azul   */
+    --e3:#d3a15c;  /* Respondido       - dorado */
+    --e4:#6fae94;  /* Reunion agendada - salvia */
+    --e5:#c08a94;  /* Descartado       - rosa apagado */
+    --seguir:#d98b6a; /* A seguir       - terracota */
+    --ok:#5f9e82;
+    --alerta:#c4756a;
+    --info-bg:#eef3fb; --info-bd:#d5e2f4; --info-tx:#4c5f7d;
+  }
+  *{box-sizing:border-box}
+  html,body{background:var(--crema)}
+  body{margin:0;color:var(--tinta);font-family:var(--sans);font-size:14px;line-height:1.55;
+    -webkit-font-smoothing:antialiased}
+
+  /* ---------- encabezado ---------- */
+  header{position:relative;overflow:hidden;padding:22px 30px;border-bottom:1px solid var(--borde);
+    background:linear-gradient(135deg,#fdeef2 0%,#fbf3f6 45%,#f6f0f7 100%)}
+  header::after{content:"";position:absolute;right:-90px;top:-130px;width:340px;height:340px;
+    border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.9),rgba(233,196,212,.35) 60%,transparent 72%)}
+  .cabecera{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;position:relative;z-index:1}
+  h1{font-family:var(--serif);font-size:29px;font-weight:600;margin:0;letter-spacing:-.015em;
+    color:#5d3a4a;line-height:1.15}
+  h1 .flor{color:var(--rosa);font-size:22px;vertical-align:2px}
+  .sub{color:var(--tinta-suave);font-size:12.5px;margin-top:3px}
+  .spacer{flex:1}
+  .acciones{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  /* ---------- botones ---------- */
+  button{font:inherit;font-weight:500;cursor:pointer;border:1px solid var(--borde-fuerte);
+    background:rgba(255,255,255,.75);color:#6d4c5b;padding:9px 16px;border-radius:999px;
+    transition:all .16s ease;display:inline-flex;align-items:center;gap:7px}
+  button:hover{background:#fff;border-color:var(--rosa);color:var(--rosa);
+    box-shadow:0 4px 14px rgba(194,105,138,.16);transform:translateY(-1px)}
+  button.primary{background:linear-gradient(135deg,#d5809f,#b85f80);border-color:transparent;color:#fff;
+    box-shadow:0 6px 18px rgba(184,95,128,.3);padding:9px 20px}
+  button.primary:hover{background:linear-gradient(135deg,#dc8ca9,#ac5375);color:#fff;
+    box-shadow:0 8px 22px rgba(184,95,128,.38)}
+  button.suave{border-color:var(--rosa);color:var(--rosa);background:rgba(255,255,255,.85)}
+  button.danger:hover{border-color:#c07a86;color:#b06874;box-shadow:0 4px 14px rgba(192,122,134,.16)}
+  button svg{flex:none}
+
+  /* ---------- campos ---------- */
+  input,select,textarea{font:inherit;background:#fff;color:var(--tinta);border:1px solid var(--borde-fuerte);
+    border-radius:12px;padding:10px 13px;width:100%;transition:border-color .15s,box-shadow .15s}
+  input::placeholder,textarea::placeholder{color:#c3b0b8}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rosa);
+    box-shadow:0 0 0 4px var(--rosa-claro)}
+  textarea{min-height:92px;resize:vertical;line-height:1.6}
+  select{appearance:none;padding-right:34px;background-repeat:no-repeat;background-position:right 13px center;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a98d99' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+  main{padding:26px 30px 70px;max-width:1720px;margin:0 auto}
+
+  /* ---------- tarjetas KPI ---------- */
+  .resumen{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+  .tarjeta{flex:1 1 168px;background:var(--panel);border:1px solid var(--borde);border-radius:18px;
+    padding:14px 17px;cursor:pointer;transition:all .18s ease;box-shadow:var(--sombra);
+    position:relative;overflow:visible;display:flex;align-items:center;gap:12px}
+  .tarjeta::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:18px 0 0 18px;
+    background:var(--col,var(--rosa));opacity:.75}
+  .tarjeta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(139,96,116,.14)}
+  .tarjeta.active{border-color:var(--col,var(--rosa));background:linear-gradient(180deg,#fff,var(--rosa-claro))}
+  .tarjeta .txt{flex:1;min-width:0}
+  .tarjeta .n{font-family:var(--serif);font-size:27px;line-height:1.1;color:#5d3a4a;font-weight:600}
+  .tarjeta .et{font-size:11px;color:var(--tinta-suave);letter-spacing:.05em;text-transform:uppercase;
+    margin-top:3px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tarjeta .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;
+    background:var(--suave,#f7eef2)}
+  .tarjeta .ico svg{opacity:.9}
+
+  /* globo de ayuda */
+  .ayuda{position:absolute;right:-4px;bottom:-6px;transform:translateY(100%);width:250px;z-index:12;
+    background:var(--info-bg);border:1px solid var(--info-bd);color:var(--info-tx);
+    font-size:11.5px;line-height:1.5;letter-spacing:0;text-transform:none;font-weight:400;
+    padding:10px 13px;border-radius:12px;box-shadow:0 10px 26px rgba(76,95,125,.16);
+    opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;text-align:left}
+  .tarjeta:hover .ayuda,.tarjeta:focus-within .ayuda{opacity:1;transform:translateY(calc(100% - 4px))}
+  .ayuda b{color:#31456a}
+
+  /* ---------- barra de herramientas ---------- */
+  .toolbar{display:flex;gap:11px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .buscador{flex:1;min-width:250px;position:relative}
+  .buscador input{padding-left:40px}
+  .buscador svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.45}
+  .toolbar select{width:auto;min-width:165px}
+  .estado-guardado{font-size:12px;color:var(--tinta-suave);display:flex;align-items:center;gap:7px;
+    margin-left:auto;padding:7px 14px;background:var(--panel);border:1px solid var(--borde);border-radius:999px}
+  .punto{width:7px;height:7px;border-radius:50%;background:#c9b6bd;flex:none}
+  .estado-guardado.ok .punto{background:var(--e4);box-shadow:0 0 0 3px rgba(111,174,148,.18)}
+  .estado-guardado.warn .punto{background:var(--e3);box-shadow:0 0 0 3px rgba(211,161,92,.18)}
+
+  /* ---------- aviso de respaldo ---------- */
+  .aviso-copia{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px;
+    padding:14px 18px;border-radius:16px;font-size:13px;line-height:1.55;
+    background:#fdf6ec;border:1px solid #edd7b4;color:#7a5c2e}
+  .aviso-copia[hidden]{display:none}
+  .aviso-copia.urgente{background:#fdeef0;border-color:#eec4cb;color:#8a4553}
+  .aviso-copia .escudo{flex:none;display:flex;opacity:.85}
+  .aviso-copia .texto{flex:1;min-width:220px}
+  .aviso-copia .texto b{font-weight:600}
+  .aviso-copia .cuando{display:block;margin-top:3px;font-size:12px;opacity:.8}
+  .aviso-copia button{padding:7px 15px;font-size:12.5px;border-radius:999px;
+    background:#fff;border-color:#e3cba6;color:#7a5c2e}
+  .aviso-copia button:hover{border-color:#c99a4e;color:#8a6420;box-shadow:0 4px 13px rgba(201,154,78,.18)}
+  .aviso-copia.urgente button{border-color:#eec4cb;color:#8a4553}
+  .aviso-copia.urgente button:hover{border-color:#c2698a;color:#b0546f;
+    box-shadow:0 4px 13px rgba(194,105,138,.18)}
+
+  /* ---------- conteo y desglose ---------- */
+  .barra-conteo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .barra-conteo[hidden]{display:none}
+  .barra-conteo .cuenta{font-family:var(--serif);font-size:16px;color:#5d3a4a;font-weight:600}
+  .barra-conteo .cuenta b{color:var(--rosa);font-size:21px}
+  .barra-conteo .detalle{font-size:12px;color:var(--tinta-suave);background:var(--panel);
+    border:1px solid var(--borde);border-radius:999px;padding:6px 14px}
+  .barra-conteo .limpiar{padding:6px 14px;font-size:12px;border-radius:999px}
+
+  .desglose{background:var(--panel);border:1px solid var(--borde);border-radius:18px;
+    box-shadow:var(--sombra);padding:2px 18px 15px;margin-bottom:18px}
+  .desglose .cab{display:flex;align-items:center;gap:10px;padding:13px 0;cursor:pointer;user-select:none}
+  .desglose .cab h3{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+    color:#a08792;margin:0}
+  .desglose .cab:hover h3{color:var(--rosa)}
+  .desglose .cab .chevron{margin-left:auto;color:#c3a9b4;display:flex;transition:transform .18s}
+  .desglose.cerrado .cab{padding-bottom:11px}
+  .desglose.cerrado .cab .chevron{transform:rotate(-90deg)}
+  .desglose.cerrado .cuerpo{display:none}
+  .grupo{padding:11px 0 4px;border-top:1px solid #f8eef2}
+  .grupo .titulo{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--tinta-suave);margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 7px 6px 14px;border-radius:999px;
+    background:#fdf6f8;border:1px solid var(--borde);color:var(--tinta);font:inherit;font-size:12.5px;
+    cursor:pointer;transition:all .15s;width:auto}
+  .chip:hover{background:#fff;border-color:var(--rosa);color:var(--rosa);transform:translateY(-1px);
+    box-shadow:0 4px 13px rgba(194,105,138,.16)}
+  .chip .cn{background:#fff;border:1px solid var(--borde);border-radius:999px;padding:1px 9px;
+    font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;color:#8b6074}
+  .chip.on{background:linear-gradient(135deg,#d5809f,#b85f80);border-color:transparent;color:#fff;
+    box-shadow:0 5px 15px rgba(184,95,128,.3)}
+  .chip.on:hover{color:#fff}
+  .chip.on .cn{background:rgba(255,255,255,.24);border-color:transparent;color:#fff}
+  .grupo .nada{font-size:12px;color:#c3b0b8}
+
+  /* ---------- tabla ---------- */
+  .card{background:var(--panel);border:1px solid var(--borde);border-radius:22px;
+    box-shadow:var(--sombra);overflow:hidden}
+  .tablewrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:1620px}
+  th{background:linear-gradient(180deg,#fdf4f7,#fbf0f4);font-size:10.5px;font-weight:600;
+    text-transform:uppercase;letter-spacing:.09em;color:#a08792;padding:15px 14px;text-align:left;
+    white-space:nowrap;cursor:pointer;border-bottom:1px solid var(--borde);transition:color .15s}
+  th:hover{color:var(--rosa)}
+  th .arr{font-size:8px;opacity:.7;margin-left:2px}
+  td{padding:14px;border-bottom:1px solid #faf3f5;vertical-align:middle}
+  tbody tr{transition:background .15s}
+  tbody tr:hover{background:#fdf7f9}
+  tbody tr:last-child td{border-bottom:none}
+  .empresa{display:flex;align-items:center;gap:11px}
+  .avatar{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;
+    font-family:var(--serif);font-size:15px;font-weight:600;color:#fff}
+  .empresa b{font-weight:600;color:#4a3540}
+  td.fecha{color:var(--tinta-suave);font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.notas{max-width:270px;color:var(--tinta-suave);font-size:12.5px;white-space:pre-wrap;line-height:1.5}
+  .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border-radius:999px;
+    font-size:11.5px;font-weight:500;white-space:nowrap}
+  .badge .punto{width:6px;height:6px}
+  .mail{color:var(--rosa);text-decoration:none;border-bottom:1px solid transparent;transition:.15s}
+  .mail:hover{border-bottom-color:var(--rosa)}
+  .verif{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;cursor:pointer;
+    font-size:14px;font-weight:600;border:1px solid var(--borde-fuerte);background:#fff;color:#c3b0b8;
+    transition:all .15s;user-select:none}
+  .verif:hover{border-color:var(--rosa)}
+  .verif.ok{background:rgba(95,158,130,.13);border-color:transparent;color:var(--ok)}
+  .verif.no{background:rgba(196,117,106,.13);border-color:transparent;color:var(--alerta)}
+  .verif.duda{background:rgba(211,161,92,.15);border-color:transparent;color:#b8853f}
+  .prox{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-variant-numeric:tabular-nums;
+    padding:4px 10px;border-radius:999px;font-size:12px;background:#f7f2f4;color:var(--tinta-suave)}
+  .prox.hoy{background:rgba(217,139,106,.15);color:#b4643f;font-weight:500}
+  .prox.vencido{background:rgba(196,117,106,.16);color:#b25546;font-weight:500}
+  .tipo{display:inline-block;padding:4px 11px;border-radius:8px;background:#f6f1f8;color:#7c6688;
+    font-size:12px;white-space:nowrap}
+  .enlace{display:inline-flex;align-items:center;gap:6px;color:#5f8fae;text-decoration:none;font-size:12.5px}
+  .enlace:hover{text-decoration:underline}
+  .acts{display:flex;gap:7px;white-space:nowrap;opacity:.35;transition:opacity .15s}
+  tbody tr:hover .acts{opacity:1}
+  .acts button{padding:5px 12px;font-size:12px;border-radius:9px}
+
+  /* ---------- panel de proceso ---------- */
+  .proceso{padding:44px 30px 50px;text-align:center}
+  .pasos{display:flex;gap:14px;justify-content:center;align-items:stretch;flex-wrap:wrap;
+    margin:0 auto 26px;max-width:900px}
+  .paso{flex:1 1 230px;max-width:270px;background:var(--panel-2);border:1px solid var(--borde);
+    border-radius:18px;padding:20px 18px;text-align:left;position:relative}
+  .paso .num{font-family:var(--serif);font-size:12px;color:var(--rosa);letter-spacing:.12em;
+    text-transform:uppercase;font-weight:600}
+  .paso .circulo{width:42px;height:42px;border-radius:14px;background:#fff;border:1px solid var(--borde);
+    display:grid;place-items:center;margin-bottom:12px}
+  .paso h3{font-family:var(--serif);font-size:17px;margin:6px 0 7px;color:#5d3a4a;font-weight:600}
+  .paso p{margin:0;font-size:12.5px;color:var(--tinta-suave);line-height:1.6}
+  .paso p b{color:#6d4c5b;font-weight:600}
+  .flecha{display:grid;place-items:center;color:#e0c6d0;flex:none}
+  .proceso h2{font-family:var(--serif);font-size:23px;color:#5d3a4a;margin:0 0 8px;font-weight:600}
+  .proceso .pie{font-size:13px;color:var(--tinta-suave)}
+  .proceso .pie a{color:var(--rosa);cursor:pointer;font-weight:500;text-decoration:none}
+  .proceso .pie a:hover{text-decoration:underline}
+  .sin-coincidencias{padding:64px 24px;text-align:center;color:var(--tinta-suave)}
+  .sin-coincidencias .icono{font-size:32px;display:block;margin-bottom:10px;opacity:.45}
+
+  /* ---------- ventana del formulario ---------- */
+  dialog{border:none;border-radius:24px;padding:0;background:var(--panel);color:var(--tinta);
+    width:min(820px,94vw);box-shadow:var(--sombra-alta)}
+  dialog::backdrop{background:rgba(80,50,64,.42);backdrop-filter:blur(3px)}
+  .dlg-head{padding:22px 28px 18px;background:linear-gradient(135deg,#fdeef2,#fbf3f7);
+    border-bottom:1px solid var(--borde);font-family:var(--serif);font-size:21px;font-weight:600;color:#5d3a4a}
+  .dlg-body{padding:24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:17px;
+    max-height:min(64vh,580px);overflow-y:auto}
+  .dlg-body .full{grid-column:1/-1}
+  .separador{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:4px;
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#b39ba6;font-weight:600}
+  .separador::after{content:"";flex:1;height:1px;background:var(--borde)}
+  .dlg-foot{padding:18px 28px;border-top:1px solid var(--borde);background:var(--panel-2);
+    display:flex;gap:11px;justify-content:flex-end;align-items:center}
+  .dlg-foot .nota{margin-right:auto;font-size:11.5px;color:var(--tinta-suave)}
+  label{display:block;font-size:11px;color:#9a838e;margin-bottom:7px;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase}
+  .req{color:var(--rosa);font-size:13px}
+
+  /* ---------- ventana de confirmacion al importar ---------- */
+  .imp-body{display:block}
+  .imp-resumen{font-size:14.5px;line-height:1.65;margin:0 0 16px}
+  .imp-resumen b{color:#5d3a4a}
+  .imp-aviso{font-size:13px;line-height:1.6;margin:0 0 16px;padding:12px 15px;border-radius:12px;
+    background:#fdf3e7;border:1px solid #f0dcc4;color:#7a5a36}
+  .imp-lista{border:1px solid var(--borde);border-radius:14px;overflow:hidden}
+  .imp-emp{padding:11px 15px;border-bottom:1px solid var(--borde);font-size:13.5px}
+  .imp-emp:last-child{border-bottom:none}
+  .imp-emp b{color:#5d3a4a;font-weight:600}
+  .imp-campo{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;margin-top:5px;font-size:12.5px;
+    color:var(--tinta-suave)}
+  .imp-campo .et{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#b39ba6;
+    font-weight:600;min-width:112px}
+  .imp-campo .antes{text-decoration:line-through;opacity:.62}
+  .imp-campo .ahora{color:#5d3a4a;font-weight:600}
+  .imp-mas{padding:10px 15px;font-size:12.5px;color:var(--tinta-suave);background:var(--panel-2)}
+  /* bloque de empresas repetidas: mismo formato, pero en tono aviso para diferenciarlo */
+  .imp-aviso-rep{background:#fdeef0;border-color:#f2ccd3;color:#8a4a58}
+  .imp-lista-rep{border-color:#f2ccd3}
+  .imp-lista-rep .imp-emp{border-bottom-color:#f7dde2}
+  #impRepBloque{margin-bottom:22px}
+  .imp-nota{margin-top:5px;font-size:12.5px;color:var(--tinta-suave)}
+
+  #toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(22px);
+    background:linear-gradient(135deg,#5d3a4a,#4a2f3c);color:#fff;padding:13px 24px;border-radius:999px;
+    font-size:13px;font-weight:500;opacity:0;pointer-events:none;z-index:99;max-width:min(560px,92vw);
+    text-align:center;transition:all .24s cubic-bezier(.2,.8,.3,1);box-shadow:0 12px 34px rgba(93,58,74,.34)}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  ::-webkit-scrollbar{width:11px;height:11px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:#eddbe2;border-radius:99px;border:3px solid var(--crema)}
+  ::-webkit-scrollbar-thumb:hover{background:#e3c6d1}
+
+  @media (max-width:820px){
+    header,main{padding-left:18px;padding-right:18px}
+    h1{font-size:24px}
+    .dlg-body{grid-template-columns:1fr}
+    .estado-guardado{margin-left:0}
+    .flecha{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="cabecera">
+    <div>
+      <h1><span class="flor">&#10047;</span> Agenda Comercial</h1>
+      <div class="sub" id="subtitulo">Cargando...</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="acciones">
+      <button class="primary" id="btnNuevo">&#43;&nbsp; Nuevo contacto</button>
+      <button id="btnVincular" title="Guarda una copia automatica en un archivo .json de tu PC">Vincular archivo</button>
+      <button id="btnExportCsv">Exportar CSV</button>
+      <button id="btnExportJson">Exportar JSON</button>
+      <button id="btnImportar">Importar</button>
+      <button class="suave" id="btnValidar" title="Revisa el formato de los correos de la lista">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.4l2.7 2.6L16 9.6"/></svg>
+        Validar correos
+      </button>
+      <input type="file" id="fileInput" accept=".csv,.json,.txt" hidden>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="aviso-copia" id="avisoCopia" hidden></div>
+  <div class="resumen" id="resumen"></div>
+
+  <div class="toolbar">
+    <div class="buscador">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a98d99" stroke-width="2.2"
+           stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="buscar" type="search" placeholder="Buscar por empresa, contacto, correo, pais, sector o notas...">
+    </div>
+    <select id="fSector"><option value="">Todos los sectores</option></select>
+    <select id="fPais"><option value="">Todos los paises</option></select>
+    <select id="fTipo"><option value="">Todos los tipos de software</option></select>
+    <div class="estado-guardado" id="estadoGuardado"><span class="punto"></span><span>&mdash;</span></div>
+  </div>
+
+  <div class="barra-conteo" id="barraConteo"></div>
+  <div class="desglose" id="desglose" hidden></div>
+
+  <div class="card">
+    <div class="tablewrap">
+      <table>
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Panel de proceso: se muestra cuando aun no hay ningun contacto cargado -->
+    <div class="proceso" id="proceso" hidden>
+      <div class="pasos">
+        <div class="paso">
+          <div class="circulo">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#c2698a" stroke-width="1.8"
+                 stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          </div>
+          <div class="num">Paso 1</div>
+          <h3>Busca y filtra</h3>
+          <p>Arma tu lista de pymes y de quien decide en cada una: <b>Apollo.io</b>, LinkedIn Sales
+             Navigator, camaras de comercio y directorios locales de tu pais.</p>
+        </div>
+        <div class="flecha">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="paso">
+          <div class="circulo">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#c2698a" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h9a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1z"/><path d="M9 11l1.8 1.8L15 8.6"/><path d="M9 16h6"/></svg>
+          </div>
+          <div class="num">Paso 2</div>
+          <h3>Importa y valida</h3>
+          <p>Trae la lista con <b>Importar</b> (CSV o JSON) y pasale <b>Validar correos</b> para
+             descartar los que estan mal escritos antes de gastar tu tiempo escribiendoles.</p>
+        </div>
+        <div class="flecha">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </div>
+        <div class="paso">
+          <div class="circulo">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#c2698a" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M9.4 14.6l1.7 1.7 3.4-3.4"/></svg>
+          </div>
+          <div class="num">Paso 3</div>
+          <h3>Agenda y transfiere</h3>
+          <p>Cuando acepten la reunion, pon la fecha y pega el <b>link de la videollamada</b>.
+             Ahi el lead queda listo para que tu socio lo atienda.</p>
+        </div>
+      </div>
+      <h2>Tu proceso comercial empieza aqui</h2>
+      <div class="pie">
+        Organiza tu flujo y no dejes ningun lead sin respuesta.
+        <a id="lnkNuevo">&#43; Nuevo contacto</a> o <a id="lnkImportar">Importar</a> tu lista.
+      </div>
+    </div>
+
+    <div class="sin-coincidencias" id="vacio" hidden>
+      <span class="icono">&#10047;</span>
+      Ningun contacto coincide con lo que estas buscando.
+    </div>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="frm">
+    <div class="dlg-head" id="dlgTitulo">Nuevo contacto</div>
+    <div class="dlg-body">
+      <div><label>Fecha de contacto <span class="req">&#10033;</span></label><input type="date" name="fecha" required></div>
+      <div><label>Nombre de la empresa <span class="req">&#10033;</span></label><input name="empresa" required placeholder="Ej. Distribuidora Andina"></div>
+      <div><label>Pa&iacute;s</label><input name="pais" list="listaPaises" placeholder="Ej. Colombia"><datalist id="listaPaises"></datalist></div>
+      <div><label>Sector</label><input name="sector" list="listaSectores" placeholder="Ej. Retail"><datalist id="listaSectores"></datalist></div>
+      <div><label>Nombre del contacto</label><input name="contacto" placeholder="Ej. Ana P&eacute;rez"></div>
+      <div><label>Cargo</label><input name="cargo" placeholder="Ej. Gerente de Tecnolog&iacute;a"></div>
+      <div><label>Correo electr&oacute;nico</label><input type="email" name="correo" placeholder="nombre@empresa.com"></div>
+      <div><label>Verificaci&oacute;n del correo</label>
+        <select name="verificacion">
+          <option value="">Sin revisar</option>
+          <option value="ok">&#10003; Correo v&aacute;lido</option>
+          <option value="duda">? Dudoso</option>
+          <option value="no">&#10007; Rebot&oacute; / inv&aacute;lido</option>
+        </select>
+      </div>
+
+      <div class="separador">Seguimiento</div>
+      <div><label>Estado actual</label><select name="estado" id="selEstado"></select></div>
+      <div><label>Pr&oacute;ximo contacto</label><input type="date" name="proximo"></div>
+      <div><label>Tipo de software que necesita</label>
+        <input name="tipo" list="listaTipos" placeholder="Ej. E-commerce">
+        <datalist id="listaTipos">
+          <option value="E-commerce"><option value="App m&oacute;vil"><option value="Sistema de inventario">
+          <option value="Sitio web corporativo"><option value="CRM a la medida"><option value="Facturaci&oacute;n electr&oacute;nica">
+          <option value="Automatizaci&oacute;n / integraciones"><option value="Software a la medida"><option value="Soporte y mantenimiento">
+        </datalist>
+      </div>
+      <div><label>Fecha y hora de la reuni&oacute;n</label><input type="datetime-local" name="reunion"></div>
+      <div class="full"><label>Link de la reuni&oacute;n (Meet, Zoom, Teams)</label>
+        <input name="link" placeholder="https://meet.google.com/..."></div>
+      <div class="full"><label>Notas / Observaciones</label>
+        <textarea name="notas" placeholder="De qu&eacute; hablaron, qu&eacute; servicio les interesa, cu&aacute;ndo volver a escribir..."></textarea></div>
+    </div>
+    <div class="dlg-foot">
+      <span class="nota">Los campos con <span class="req">&#10033;</span> son obligatorios</span>
+      <button type="button" id="btnCancelar">Cancelar</button>
+      <button type="submit" class="primary" id="btnGuardar">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgImp">
+  <div class="dlg-head">Revisar antes de importar</div>
+  <div class="dlg-body imp-body">
+    <p class="imp-resumen" id="impResumen"></p>
+    <div id="impRepBloque">
+      <p class="imp-aviso imp-aviso-rep">Tienes <b>varias fichas con este mismo nombre de empresa</b>
+        (misma empresa, distintos directores). Como el archivo no trae correo, no se sabe a cu&aacute;l de
+        ellas le toca el cambio, as&iacute; que <b>se dejan quietas</b>. Agr&eacute;gale la columna
+        <b>Correo</b> a esas filas del Excel y vuelve a subirlo.</p>
+      <div class="imp-lista imp-lista-rep" id="impRepetidas"></div>
+    </div>
+    <div id="impPisaBloque">
+      <p class="imp-aviso">Estas empresas <b>ya tienen algo escrito</b> en esas casillas y el archivo trae
+        otra cosa. Decide si quieres reemplazarlo. Lo que est&aacute; vac&iacute;o se llena en cualquiera de
+        los dos casos, y nada se borra.</p>
+      <div class="imp-lista" id="impLista"></div>
+    </div>
+  </div>
+  <div class="dlg-foot">
+    <button type="button" id="btnImpCancelar">Cancelar</button>
+    <button type="button" id="btnImpVacios">No, solo llenar lo vac&iacute;o</button>
+    <button type="button" class="primary" id="btnImpReemplazar">S&iacute;, reemplazar</button>
+  </div>
+</dialog>
+
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   Agenda Comercial - aplicacion local, sin internet ni cuentas.
+   Guardado: almacenamiento del navegador (automatico) + archivo
+   .json opcional en tu disco + exportar/importar CSV y JSON.
+   ============================================================ */
+
+const CLAVE = 'seguimiento_contactos_v1';
+
+const ESTADOS = [
+  { id:'Por contactar',    color:'var(--e1)', rgb:'168,148,176' },
+  { id:'Contactado',       color:'var(--e2)', rgb:'138,165,201' },
+  { id:'Respondido',       color:'var(--e3)', rgb:'211,161,92'  },
+  { id:'Reunión agendada', color:'var(--e4)', rgb:'111,174,148' },
+  { id:'Descartado',       color:'var(--e5)', rgb:'192,138,148' }
+];
+
+const COLUMNAS = [
+  { k:'fecha',       t:'Fecha contacto' },
+  { k:'empresa',     t:'Empresa' },
+  { k:'pais',        t:'País' },
+  { k:'sector',      t:'Sector' },
+  { k:'contacto',    t:'Contacto' },
+  { k:'cargo',       t:'Cargo' },
+  { k:'correo',      t:'Correo' },
+  { k:'verificacion',t:'Verificación' },
+  { k:'proximo',     t:'Próximo contacto' },
+  { k:'estado',      t:'Estado' },
+  { k:'tipo',        t:'Tipo software' },
+  { k:'link',        t:'Reunión link' },
+  { k:'reunion',     t:'Reunión' },
+  { k:'notas',       t:'Notas / Observaciones' }
+];
+
+const CAMPOS = COLUMNAS.map(c => c.k);
+const PASTELES = ['#d9a0b4','#b9a4cf','#9fc0d8','#e0bb92','#9ecdb6','#d4a2a2','#c0aed8','#a8c4b0'];
+const VERIF = { ok:'✓', duda:'?', no:'✗', '':'–' };
+const CICLO  = ['', 'ok', 'duda', 'no'];
+
+let datos = [];
+let orden = { k:'fecha', dir:-1 };
+let filtroEstado = '';
+let editandoId = null;
+// Si la app se abrio desde el servidor local (http://localhost:8787), la base de
+// datos real es el archivo .json que maneja servidor.js. El navegador queda de
+// respaldo por si el servidor no esta corriendo.
+const CON_SERVIDOR = location.protocol === 'http:' || location.protocol === 'https:';
+let servidorOk = false;
+let archivoBD = '';
+let fileHandle = null;
+let desgloseAbierto = true;
+try { desgloseAbierto = localStorage.getItem('desglose_abierto') !== '0'; } catch(e){}
+let handlePendiente = null;
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hoyISO = () => new Date().toISOString().slice(0,10);
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 4200);
+}
+function marcar(texto, clase){
+  const e = $('#estadoGuardado');
+  e.className = 'estado-guardado ' + (clase || '');
+  e.lastElementChild.textContent = texto;
+}
+function fechaBonita(f){
+  if(!f) return '';
+  const p = String(f).split('-');
+  return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : f;
+}
+function reunionBonita(v){
+  if(!v) return '';
+  const p = String(v).split('T');
+  return fechaBonita(p[0]) + (p[1] ? ' · ' + p[1].slice(0,5) : '');
+}
+function hora(){
+  return new Date().toLocaleTimeString('es', {hour:'2-digit', minute:'2-digit'});
+}
+function colorAvatar(nombre){
+  let h = 0;
+  const s = String(nombre || '?');
+  for(let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 9973;
+  return PASTELES[h % PASTELES.length];
+}
+function inicial(nombre){
+  const s = String(nombre || '').trim();
+  return s ? esc(s[0].toUpperCase()) : '&#10047;';
+}
+/* Un lead esta "a seguir" si ya le escribiste, no te ha respondido todavia
+   y la fecha de proximo contacto ya llego (o ni siquiera la pusiste). */
+function aSeguir(r){
+  if(r.estado === 'Descartado' || r.estado === 'Reunión agendada') return false;
+  if(r.estado === 'Por contactar') return false;
+  if(!r.proximo) return true;
+  return r.proximo <= hoyISO();
+}
+
+/* ---------- guardado local ---------- */
+function guardar(){
+  try{
+    localStorage.setItem(CLAVE, JSON.stringify(datos));
+  }catch(e){
+    marcar('No se pudo guardar en el navegador', 'warn');
+    toast('No se pudo guardar. Exporta un respaldo ahora mismo.');
+    return;
+  }
+  if(servidorOk){
+    programarEnvio();
+  } else if(fileHandle){
+    escribirArchivo().then(
+      () => marcar('Guardado en el navegador y en tu archivo · ' + hora(), 'ok'),
+      () => marcar('Guardado en el navegador (falló el archivo) · ' + hora(), 'warn')
+    );
+  } else {
+    marcar('Guardado · ' + hora(), 'ok');
+  }
+}
+
+/* ---------- la base de datos en archivo (servidor.js) ---------- */
+
+// Los cambios se juntan un instante antes de escribir, para no golpear el
+// archivo una vez por cada tecla. Nunca hay dos escrituras a la vez.
+let temporizador = null, enviando = false, pendiente = false;
+
+function programarEnvio(){
+  marcar('Guardando en la base de datos...', 'warn');
+  clearTimeout(temporizador);
+  temporizador = setTimeout(enviarAlServidor, 300);
+}
+
+async function enviarAlServidor(){
+  clearTimeout(temporizador);
+  if(enviando){ pendiente = true; return; }
+  enviando = true;
+  try{
+    const r = await fetch('/api/datos', {
+      method: 'PUT',
+      headers: { 'Content-Type':'application/json' },
+      body: JSON.stringify(datos)
+    });
+    const j = await r.json();
+    if(!r.ok || !j.ok) throw new Error(j.error || ('respuesta ' + r.status));
+    marcar('Guardado en ' + (j.archivo || 'la base de datos') + ' (' + j.guardados + ') · ' + hora(), 'ok');
+  }catch(e){
+    marcar('No se pudo escribir el archivo · queda en el navegador', 'warn');
+    toast('No se pudo guardar en la base de datos: ' + e.message +
+          '. Revisa que la ventana negra de iniciar.bat siga abierta.');
+  }
+  enviando = false;
+  if(pendiente){ pendiente = false; enviarAlServidor(); }
+}
+
+// Al arrancar: el archivo manda. Si el archivo esta vacio y el navegador tiene
+// contactos (por ejemplo la primera vez), se suben solos al archivo.
+async function conectarBaseDatos(){
+  if(!CON_SERVIDOR) return;
+  try{
+    const r = await fetch('/api/datos', { cache:'no-store' });
+    if(!r.ok) throw new Error('respuesta ' + r.status);
+    const delArchivo = await r.json();
+    if(!Array.isArray(delArchivo)) throw new Error('el archivo no tiene el formato esperado');
+    servidorOk = true;
+
+    try{
+      const info = await (await fetch('/api/info', { cache:'no-store' })).json();
+      archivoBD = info.nombre || '';
+    }catch(e){ /* no es grave */ }
+
+    if(delArchivo.length){
+      datos = delArchivo;
+      datos.forEach(x => CAMPOS.forEach(k => { if(x[k] == null) x[k] = ''; }));
+      try{ localStorage.setItem(CLAVE, JSON.stringify(datos)); }catch(e){}
+      render();
+      marcar('Base de datos: ' + (archivoBD || 'archivo') + ' · ' + datos.length + ' contactos', 'ok');
+    } else if(datos.length){
+      await enviarAlServidor();
+      toast('Tus ' + datos.length + ' contactos quedaron guardados en ' + (archivoBD || 'el archivo') + '.');
+      render();
+    } else {
+      marcar('Base de datos: ' + (archivoBD || 'archivo') + ' · lista para empezar', 'ok');
+      render();
+    }
+  }catch(e){
+    servidorOk = false;
+    marcar('Sin base de datos · solo el navegador', 'warn');
+  }
+}
+
+// Si cierras la pestaña con un cambio recien hecho, se manda de una.
+addEventListener('pagehide', () => {
+  if(servidorOk && temporizador){
+    clearTimeout(temporizador);
+    try{
+      navigator.sendBeacon('/api/datos',
+        new Blob([JSON.stringify(datos)], { type:'application/json' }));
+    }catch(e){}
+  }
+});
+function cargar(){
+  try{ datos = JSON.parse(localStorage.getItem(CLAVE) || '[]'); }
+  catch(e){ datos = []; }
+  if(!Array.isArray(datos)) datos = [];
+  // Completa los campos nuevos en registros guardados con versiones anteriores.
+  datos.forEach(r => CAMPOS.forEach(k => { if(r[k] == null) r[k] = ''; }));
+}
+
+/* ---------- archivo vinculado en el disco ---------- */
+function idb(){
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('seguimiento-db', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror   = () => rej(r.error);
+  });
+}
+async function idbSet(k, v){
+  const db = await idb();
+  return new Promise((res, rej) => {
+    const t = db.transaction('kv', 'readwrite');
+    t.objectStore('kv').put(v, k);
+    t.oncomplete = () => res(); t.onerror = () => rej(t.error);
+  });
+}
+async function idbGet(k){
+  const db = await idb();
+  return new Promise((res, rej) => {
+    const t = db.transaction('kv', 'readonly');
+    const q = t.objectStore('kv').get(k);
+    q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
+  });
+}
+async function escribirArchivo(){
+  const w = await fileHandle.createWritable();
+  await w.write(JSON.stringify(datos, null, 2));
+  await w.close();
+}
+async function vincularArchivo(){
+  if(!window.showSaveFilePicker){
+    toast('Aqui no se puede vincular el archivo. Usa Exportar CSV o JSON para tus respaldos.');
+    return;
+  }
+  try{
+    fileHandle = await window.showSaveFilePicker({
+      suggestedName: 'agenda-comercial.json',
+      types: [{ description:'Datos de la agenda', accept:{ 'application/json':['.json'] } }]
+    });
+    await idbSet('fileHandle', fileHandle);
+    $('#btnVincular').textContent = '✓ ' + fileHandle.name;
+    delete $('#btnVincular').dataset.reanudar;
+    guardar(); pintarAviso();
+    toast('Archivo vinculado. Cada cambio se guardara tambien ahi.');
+  }catch(e){ /* el usuario cerro el dialogo */ }
+}
+async function restaurarArchivo(){
+  if(!window.showSaveFilePicker) return;
+  try{
+    const h = await idbGet('fileHandle');
+    if(!h) return;
+    const permiso = await h.queryPermission({ mode:'readwrite' });
+    if(permiso === 'granted'){
+      fileHandle = h;
+      $('#btnVincular').textContent = '✓ ' + h.name;
+      pintarAviso();
+    } else {
+      handlePendiente = h;
+      $('#btnVincular').textContent = 'Reactivar archivo';
+      $('#btnVincular').dataset.reanudar = '1';
+    }
+  }catch(e){ /* no hay archivo vinculado */ }
+}
+async function reanudarArchivo(){
+  if(!handlePendiente) return vincularArchivo();
+  const p = await handlePendiente.requestPermission({ mode:'readwrite' });
+  if(p === 'granted'){
+    fileHandle = handlePendiente;
+    $('#btnVincular').textContent = '✓ ' + fileHandle.name;
+    delete $('#btnVincular').dataset.reanudar;
+    guardar(); pintarAviso();
+    toast('Archivo reactivado.');
+  } else {
+    vincularArchivo();
+  }
+}
+
+/* ---------- validacion de correos (revision local, sin enviar nada) ---------- */
+const DESECHABLES = ['mailinator','tempmail','10minutemail','guerrillamail','yopmail','trashmail','sharklasers'];
+const GENERICOS   = ['info','contacto','ventas','admin','soporte','hola','ayuda','noreply','no-reply',
+                     'recepcion','gerencia','comercial','servicioalcliente'];
+const TYPOS = { 'gmail.co':'gmail.com', 'gmai.com':'gmail.com', 'gmial.com':'gmail.com',
+                'gmail.con':'gmail.com', 'hotmial.com':'hotmail.com', 'hotmail.co':'hotmail.com',
+                'outlok.com':'outlook.com', 'yaho.com':'yahoo.com', 'yahoo.co':'yahoo.com' };
+function validarCorreo(correo){
+  const c = String(correo || '').trim().toLowerCase();
+  if(!c) return { v:'', motivo:'sin correo' };
+  const m = c.match(/^[^\s@,;]+@([a-z0-9.-]+\.[a-z]{2,})$/i);
+  if(!m) return { v:'no', motivo:'formato invalido' };
+  const dominio = m[1], usuario = c.split('@')[0];
+  if(DESECHABLES.some(d => dominio.indexOf(d) >= 0)) return { v:'no', motivo:'correo temporal' };
+  if(TYPOS[dominio]) return { v:'duda', motivo:'quiza es ' + TYPOS[dominio] };
+  if(GENERICOS.indexOf(usuario.replace(/[._-]/g,'')) >= 0) return { v:'duda', motivo:'buzon generico' };
+  return { v:'ok', motivo:'bien escrito' };
+}
+function validarTodos(){
+  const lista = visibles().filter(r => r.correo);
+  if(!lista.length){ toast('No hay correos que revisar en la lista que estas viendo.'); return; }
+  const cuenta = { ok:0, duda:0, no:0 };
+  for(const r of lista){
+    const res = validarCorreo(r.correo);
+    r.verificacion = res.v;
+    if(cuenta[res.v] != null) cuenta[res.v]++;
+  }
+  guardar(); render();
+  toast(lista.length + ' correos revisados: ' + cuenta.ok + ' bien escritos, ' + cuenta.duda +
+        ' dudosos, ' + cuenta.no + ' invalidos. Es revision de formato, no confirma que el buzon exista.');
+}
+
+/* ---------- CSV ---------- */
+const BOM = '﻿';
+function aCSV(filas){
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const eti = { ok:'Valido', duda:'Dudoso', no:'Invalido', '':'' };
+  const lineas = [COLUMNAS.map(c => q(c.t)).join(';')];
+  for(const r of filas){
+    lineas.push(COLUMNAS.map(c => q(c.k === 'verificacion' ? eti[r.verificacion || ''] : r[c.k])).join(';'));
+  }
+  return BOM + lineas.join('\r\n');
+}
+function parseCSV(texto){
+  texto = texto.replace(/^﻿/, '');
+  const primera = texto.split(/\r?\n/)[0] || '';
+  const sep = primera.split(';').length > primera.split(',').length ? ';' : ',';
+  const filas = []; let campo = '', fila = [], dentro = false;
+  for(let i = 0; i < texto.length; i++){
+    const c = texto[i];
+    if(dentro){
+      if(c === '"'){
+        if(texto[i+1] === '"'){ campo += '"'; i++; } else { dentro = false; }
+      } else campo += c;
+    } else {
+      if(c === '"') dentro = true;
+      else if(c === sep){ fila.push(campo); campo = ''; }
+      else if(c === '\n'){ fila.push(campo); filas.push(fila); fila = []; campo = ''; }
+      else if(c === '\r'){ /* ignorar */ }
+      else campo += c;
+    }
+  }
+  if(campo !== '' || fila.length){ fila.push(campo); filas.push(fila); }
+  return filas.filter(f => f.some(v => String(v).trim() !== ''));
+}
+function normalizaFecha(v){
+  v = String(v || '').trim();
+  if(!v) return '';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  const m = v.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if(m) return m[3] + '-' + m[2].padStart(2,'0') + '-' + m[1].padStart(2,'0');
+  return v;
+}
+function normalizaVerif(v){
+  const s = String(v || '').trim().toLowerCase();
+  if(!s) return '';
+  if(s === 'ok' || s === '✓' || s.indexOf('valid') === 0) return 'ok';
+  if(s === 'no' || s === '✗' || s === 'x' || s.indexOf('invalid') >= 0 || s.indexOf('rebot') >= 0) return 'no';
+  if(s === '?' || s.indexOf('dud') >= 0) return 'duda';
+  return '';
+}
+function sinAcentos(s){
+  return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+}
+// Acepta el estado escrito de cualquier forma ("reunion agendada", "DESCARTADO").
+// Devuelve '' si no es ninguno de los cinco, para no pisar el que ya estaba.
+function normalizaEstado(v){
+  const s = sinAcentos(v);
+  if(!s) return '';
+  const e = ESTADOS.find(x => sinAcentos(x.id) === s);
+  return e ? e.id : '';
+}
+
+/* ---------- actualizar en vez de duplicar ---------- */
+// Como se reconoce que una fila del archivo es una empresa que YA tienes:
+// primero por el correo, si no por empresa+contacto, y de ultimas por la
+// empresa sola. Asi puedes exportar el CSV, cambiar solo la columna Estado y
+// volverlo a importar sin que se duplique nada.
+function clavesDe(r){
+  const c = [];
+  const correo = String(r.correo || '').trim().toLowerCase();
+  const emp = sinAcentos(r.empresa || '');
+  const con = sinAcentos(r.contacto || '');
+  if(correo) c.push('correo:' + correo);
+  if(emp && con) c.push('emp+con:' + emp + '|' + con);
+  if(emp) c.push('emp:' + emp);
+  return c;
+}
+// Si dos fichas tuyas comparten una clave (la misma empresa con dos contactos
+// distintos), esa clave queda marcada como ambigua: no se puede saber a cual de
+// las dos le toca el cambio, asi que esa fila se deja quieta y se avisa.
+const AMBIGUA = Symbol('ambigua');
+function indiceDe(lista){
+  const uno = new Map(), ambiguas = new Set();
+  for(const r of lista){
+    for(const k of clavesDe(r)){
+      if(uno.has(k)){ uno.delete(k); ambiguas.add(k); }
+      else if(!ambiguas.has(k)) uno.set(k, r);
+    }
+  }
+  return { uno, ambiguas };
+}
+// Gana la primera clave que identifique a UNA sola ficha. Si ninguna lo hace
+// pero alguna choco con varias, devuelve AMBIGUA en vez de inventar un duplicado.
+function yaExiste(idx, r){
+  let dudosa = false;
+  for(const k of clavesDe(r)){
+    if(idx.uno.has(k)) return idx.uno.get(k);
+    if(idx.ambiguas.has(k)) dudosa = true;
+  }
+  return dudosa ? AMBIGUA : null;
+}
+// Cuales de tus fichas comparten alguna clave con esta fila del archivo. Es lo
+// que se te muestra para que veas con quien choco y decidas que correo ponerle.
+function fichasQueChocan(r, lista){
+  const claves = new Set(clavesDe(r));
+  return lista.filter(f => clavesDe(f).some(k => claves.has(k)));
+}
+function anotarEnIndice(idx, r){
+  for(const k of clavesDe(r)){
+    if(idx.ambiguas.has(k)) continue;
+    if(idx.uno.has(k)){ idx.uno.delete(k); idx.ambiguas.add(k); }
+    else idx.uno.set(k, r);
+  }
+}
+// Que cambiaria en una ficha que ya existe. Solo mira los campos que vienen CON
+// dato en el archivo: una celda vacia (o una columna que ni siquiera esta) nunca
+// borra lo que ya tenias, por eso basta con subir Empresa + Estado.
+// "pisa" marca los que ya tenian algo escrito y distinto: esos son los que se
+// preguntan antes de tocarlos.
+function diferencias(viejo, nuevo){
+  const d = [];
+  for(const k of CAMPOS){
+    const ahora = String(nuevo[k] == null ? '' : nuevo[k]).trim();
+    if(!ahora) continue;
+    const antes = String(viejo[k] == null ? '' : viejo[k]).trim();
+    if(ahora !== antes) d.push({ k, antes, ahora, pisa: antes !== '' });
+  }
+  return d;
+}
+// Arma el plan SIN tocar nada todavia, para poder mostrarlo y preguntar.
+function armarPlan(filas){
+  const fichas = indiceDe(datos);
+  const porId = new Map(datos.map(r => [r.id, r]));
+  const plan = { nuevas:[], cambios:[], iguales:0, ambiguas:[] };
+  for(const r of filas){
+    const ficha = (r.id && porId.get(r.id)) || yaExiste(fichas, r);
+    // Se guarda la fila completa (no solo un contador) para poder decirte CUAL
+    // empresa quedo sin tocar y con cuantas fichas tuyas choco.
+    if(ficha === AMBIGUA){
+      plan.ambiguas.push({ fila:r, choques:fichasQueChocan(r, datos.concat(plan.nuevas)) });
+      continue;
+    }
+    if(ficha){
+      const d = diferencias(ficha, r);
+      if(d.length) plan.cambios.push({ ficha, d }); else plan.iguales++;
+    } else {
+      const nuevo = Object.assign({}, r);
+      nuevo.id = nuevo.id || uid();
+      if(!nuevo.estado) nuevo.estado = ESTADOS[0].id;
+      plan.nuevas.push(nuevo);
+      porId.set(nuevo.id, nuevo);
+      anotarEnIndice(fichas, nuevo);
+    }
+  }
+  plan.pisadas = plan.cambios.filter(c => c.d.some(x => x.pisa));
+  return plan;
+}
+// reemplazar=false deja intacto lo que ya tenia dato y solo llena lo vacio.
+function aplicarPlan(plan, reemplazar){
+  let actualizados = 0;
+  for(const c of plan.cambios){
+    let toco = false;
+    for(const x of c.d){
+      if(x.pisa && !reemplazar) continue;
+      c.ficha[x.k] = x.ahora; toco = true;
+    }
+    if(toco) actualizados++;
+  }
+  for(const n of plan.nuevas) datos.push(n);
+  return { nuevos:plan.nuevas.length, actualizados:actualizados,
+           iguales:plan.iguales + (plan.cambios.length - actualizados), ambiguas:plan.ambiguas.length };
+}
+function leerCSV(texto){
+  const filas = parseCSV(texto);
+  if(filas.length < 2) return [];
+  const cab = filas[0].map(sinAcentos);
+  // Primero busca el encabezado exacto y solo despues uno que lo contenga, para que
+  // "Reunion link" no se confunda con "Reunion" ni "Fecha contacto" con "Fecha".
+  const idx = nombres => {
+    for(const n of nombres){ const i = cab.indexOf(n); if(i >= 0) return i; }
+    for(const n of nombres){ const i = cab.findIndex(h => h.indexOf(n) >= 0); if(i >= 0) return i; }
+    return -1;
+  };
+  const mapa = {
+    fecha:       idx(['fecha de contacto','fecha contacto','fecha']),
+    empresa:     idx(['empresa','company']),
+    pais:        idx(['pais','country']),
+    sector:      idx(['sector','industry']),
+    contacto:    idx(['nombre del contacto','contacto','name']),
+    cargo:       idx(['cargo','title','puesto']),
+    correo:      idx(['correo','email','e-mail']),
+    verificacion:idx(['verificacion','verificado']),
+    proximo:     idx(['proximo contacto','proximo','seguimiento','follow']),
+    estado:      idx(['estado','status']),
+    tipo:        idx(['tipo software','tipo de software','tipo']),
+    link:        idx(['reunion link','link','enlace','url']),
+    reunion:     idx(['fecha reunion','reunion','cita','meeting']),
+    notas:       idx(['notas','observacion','comentario'])
+  };
+  const salida = [];
+  for(const f of filas.slice(1)){
+    const r = {};
+    for(const k in mapa) r[k] = mapa[k] >= 0 ? String(f[mapa[k]] == null ? '' : f[mapa[k]]).trim() : '';
+    r.fecha   = normalizaFecha(r.fecha);
+    r.proximo = normalizaFecha(r.proximo);
+    r.verificacion = normalizaVerif(r.verificacion);
+    r.estado  = normalizaEstado(r.estado);
+    // Sin empresa, contacto ni correo no hay como saber de quien habla la fila:
+    // esa fila se ignora, no se puede adivinar a quien actualizarle el estado.
+    if(!r.empresa && !r.contacto && !r.correo) continue;
+    salida.push(r);
+  }
+  return salida;
+}
+function leerJSON(texto){
+  const arr = JSON.parse(texto);
+  const salida = [];
+  for(const r of (Array.isArray(arr) ? arr : [])){
+    const n = {};
+    for(const k of CAMPOS) n[k] = String(r[k] == null ? '' : r[k]).trim();
+    if(r.id) n.id = r.id;
+    n.fecha   = normalizaFecha(n.fecha);
+    n.proximo = normalizaFecha(n.proximo);
+    n.verificacion = normalizaVerif(n.verificacion);
+    n.estado  = normalizaEstado(n.estado);
+    if(!n.empresa && !n.contacto && !n.correo && !n.id) continue;
+    salida.push(n);
+  }
+  return salida;
+}
+function descargar(nombre, contenido, tipo){
+  const url = URL.createObjectURL(new Blob([contenido], { type: tipo }));
+  const a = document.createElement('a');
+  a.href = url; a.download = nombre; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function sello(){ return new Date().toISOString().slice(0,10); }
+
+/* ---------- pintar la pantalla ---------- */
+// Valor de filtro que representa "el campo esta vacio" (sin pais, sin sector, sin tipo).
+const SIN = '__sin__';
+function valorCampo(r, campo){ return String(r[campo] == null ? '' : r[campo]).trim(); }
+function coincideCampo(r, campo, filtro){
+  if(!filtro) return true;
+  const v = valorCampo(r, campo);
+  return filtro === SIN ? v === '' : v === filtro;
+}
+// "ignorar" deja fuera el filtro de ese campo, para poder contar cuantas empresas
+// habria por cada pais/sector/tipo sin que el propio filtro se tape a si mismo.
+function visibles(ignorar){
+  const q = $('#buscar').value.trim().toLowerCase();
+  const s = $('#fSector').value, p = $('#fPais').value, t = $('#fTipo').value;
+  const lista = datos.filter(r => {
+    if(filtroEstado === '__seguir'){ if(!aSeguir(r)) return false; }
+    else if(filtroEstado && r.estado !== filtroEstado) return false;
+    if(ignorar !== 'sector' && !coincideCampo(r, 'sector', s)) return false;
+    if(ignorar !== 'pais'   && !coincideCampo(r, 'pais', p))   return false;
+    if(ignorar !== 'tipo'   && !coincideCampo(r, 'tipo', t))   return false;
+    if(!q) return true;
+    return COLUMNAS.some(c => String(r[c.k] == null ? '' : r[c.k]).toLowerCase().indexOf(q) >= 0);
+  });
+  lista.sort((a, b) => {
+    const va = String(a[orden.k] == null ? '' : a[orden.k]).toLowerCase();
+    const vb = String(b[orden.k] == null ? '' : b[orden.k]).toLowerCase();
+    if(va === vb) return 0;
+    if(va === '') return 1;
+    if(vb === '') return -1;
+    return va > vb ? orden.dir : -orden.dir;
+  });
+  return lista;
+}
+const ICONOS = {
+  todos:'<path d="M4 6h3M4 12h3M4 18h3"/><path d="M10 6h10M10 12h10M10 18h10"/>',
+  e1:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="10" r="2.4"/><path d="M7.8 17c.7-1.9 2.3-2.9 4.2-2.9s3.5 1 4.2 2.9"/>',
+  e2:'<circle cx="10" cy="8.5" r="3.2"/><path d="M4 19c.8-3 3.2-4.6 6-4.6 1 0 2 .2 2.8.6"/><path d="M15.5 17.5l1.7 1.7 3.3-3.4"/>',
+  e3:'<path d="M20 14.5a2.5 2.5 0 0 1-2.5 2.5H9l-4 3.5V6.5A2.5 2.5 0 0 1 7.5 4h10A2.5 2.5 0 0 1 20 6.5z"/>',
+  e4:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M9.4 14.6l1.7 1.7 3.4-3.4"/>',
+  e5:'<circle cx="12" cy="12" r="8.5"/><path d="M8.8 8.8l6.4 6.4M15.2 8.8l-6.4 6.4"/>',
+  seguir:'<path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.2 7.5-2.2 7.5h16.4S18 14.5 18 8.5z"/><path d="M13.7 19.5a2 2 0 0 1-3.4 0"/>'
+};
+function ico(d, color){
+  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="' + color +
+         '" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+}
+function pintarResumen(){
+  const cont = $('#resumen');
+  const tarjeta = (clave, n, etiqueta, color, suave, iconoD, ayuda) =>
+    '<div class="tarjeta ' + (filtroEstado === clave ? 'active' : '') + '" data-e="' + esc(clave) +
+    '" tabindex="0" style="--col:' + color + ';--suave:' + suave + '">' +
+      '<div class="txt"><div class="n">' + n + '</div><div class="et">' + esc(etiqueta) + '</div></div>' +
+      '<div class="ico">' + ico(iconoD, color) + '</div>' +
+      (ayuda ? '<div class="ayuda">' + ayuda + '</div>' : '') +
+    '</div>';
+
+  let html = tarjeta('', datos.length, 'Todos', 'var(--rosa)', '#fbeef2', ICONOS.todos, '');
+  ESTADOS.forEach((e, i) => {
+    const n = datos.filter(r => r.estado === e.id).length;
+    html += tarjeta(e.id, n, e.id, e.color, 'rgba(' + e.rgb + ',.14)', ICONOS['e' + (i+1)], '');
+  });
+  html += tarjeta('__seguir', datos.filter(aSeguir).length, 'A seguir', 'var(--seguir)',
+    'rgba(217,139,106,.15)', ICONOS.seguir,
+    '<b>No sueltes estos leads.</b> La mayoria de las ventas B2B se cierran despues del quinto contacto. ' +
+    'Aqui aparecen las empresas a las que ya escribiste, que aun no responden y a las que ya toca ' +
+    'volver a escribir segun su <b>proximo contacto</b>.');
+
+  cont.innerHTML = html;
+  cont.querySelectorAll('.tarjeta').forEach(c => {
+    c.onclick = () => { filtroEstado = c.dataset.e === filtroEstado ? '' : c.dataset.e; render(); };
+  });
+}
+// Grupos por los que se puede desglosar el conteo.
+const GRUPOS = [
+  { campo:'pais',   sel:'#fPais',   titulo:'Por pa&iacute;s',      todos:'Todos los paises' },
+  { campo:'sector', sel:'#fSector', titulo:'Por sector',           todos:'Todos los sectores' },
+  { campo:'tipo',   sel:'#fTipo',   titulo:'Por tipo de software', todos:'Todos los tipos de software' }
+];
+const CHEVRON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+  'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+const ETIQ = v => v === SIN ? 'Sin especificar' : v;
+
+// Cuenta cuantas filas hay por cada valor del campo. Devuelve pares [valor, cantidad].
+function conteos(campo, lista, alfabetico){
+  const m = new Map();
+  lista.forEach(r => { const v = valorCampo(r, campo) || SIN; m.set(v, (m.get(v) || 0) + 1); });
+  const filas = [...m.entries()];
+  filas.sort((a, b) => {
+    if(a[0] === SIN) return 1;
+    if(b[0] === SIN) return -1;
+    if(!alfabetico && a[1] !== b[1]) return b[1] - a[1];
+    return a[0].localeCompare(b[0]);
+  });
+  return filas;
+}
+
+function pintarFiltros(){
+  for(const g of GRUPOS){
+    const el = $(g.sel), actual = el.value;
+    el.innerHTML = '<option value="">' + g.todos + ' (' + datos.length + ')</option>' +
+      conteos(g.campo, datos, true).map(([v, n]) =>
+        '<option value="' + esc(v) + '"' + (v === actual ? ' selected' : '') + '>' +
+        esc(ETIQ(v)) + ' (' + n + ')</option>').join('');
+  }
+  $('#listaPaises').innerHTML   = [...new Set(datos.map(r => r.pais).filter(Boolean))].map(v => '<option value="' + esc(v) + '">').join('');
+  $('#listaSectores').innerHTML = [...new Set(datos.map(r => r.sector).filter(Boolean))].map(v => '<option value="' + esc(v) + '">').join('');
+}
+// Recuerda el dia de la ultima copia manual (Exportar JSON) para poder avisar.
+const CLAVE_COPIA = 'seguimiento_ultima_copia';
+const ESCUDO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+  'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path d="M12 3l7.5 3v6c0 4.4-3 7.7-7.5 9-4.5-1.3-7.5-4.6-7.5-9V6z"/></svg>';
+
+function diasDesde(iso){
+  if(!iso) return null;
+  const d = Math.floor((Date.parse(hoyISO()) - Date.parse(iso)) / 86400000);
+  return isNaN(d) ? null : d;
+}
+
+// Avisa cuando la informacion solo vive dentro del navegador. Desaparece
+// en cuanto hay un archivo vinculado, porque ahi ya se guarda sola en el disco.
+function pintarAviso(){
+  const cont = $('#avisoCopia');
+  if(datos.length === 0 || fileHandle || servidorOk){ cont.hidden = true; return; }
+  cont.hidden = false;
+
+  let copia = null;
+  try { copia = localStorage.getItem(CLAVE_COPIA); } catch(e){}
+  const dias = diasDesde(copia);
+  const urgente = dias === null || dias >= 7;
+  cont.className = 'aviso-copia' + (urgente ? ' urgente' : '');
+
+  const cuando = dias === null ? 'Todavia no has bajado ninguna copia.'
+    : dias === 0 ? 'Ultima copia: hoy.'
+    : dias === 1 ? 'Ultima copia: ayer.'
+    : 'Ultima copia: hace ' + dias + ' dias.';
+
+  const puedeVincular = !!window.showSaveFilePicker;
+  const texto = puedeVincular
+    ? '<b>Tus ' + datos.length + ' empresas solo viven dentro de este navegador.</b> ' +
+      'Vincula un archivo y cada cambio se guardara tambien en un .json de tu disco.'
+    : '<b>Tus ' + datos.length + ' empresas solo viven dentro de este navegador.</b> ' +
+      'Si borras los datos de navegacion o cambias de PC, se pierden. Baja una copia cada tanto.';
+
+  cont.innerHTML =
+    '<span class="escudo">' + ESCUDO + '</span>' +
+    '<div class="texto">' + texto + '<span class="cuando">' + cuando + '</span></div>' +
+    (puedeVincular ? '<button type="button" id="avisoVincular">Vincular archivo</button>' : '') +
+    '<button type="button" id="avisoExportar">Bajar copia ahora</button>';
+
+  $('#avisoExportar').onclick = () => $('#btnExportJson').onclick();
+  const v = $('#avisoVincular');
+  if(v) v.onclick = () => $('#btnVincular').onclick();
+}
+
+// Linea "Mostrando N de M empresas" + resumen de los filtros activos.
+function pintarConteo(lista){
+  const cont = $('#barraConteo');
+  cont.hidden = datos.length === 0;
+  if(datos.length === 0) return;
+  const total = datos.length;
+  const plural = n => n === 1 ? 'empresa' : 'empresas';
+  const activos = [];
+  if(filtroEstado) activos.push(filtroEstado === '__seguir' ? 'A seguir' : filtroEstado);
+  const q = $('#buscar').value.trim();
+  if(q) activos.push('busqueda: "' + q + '"');
+  GRUPOS.forEach(g => { if($(g.sel).value) activos.push(g.campo + ': ' + ETIQ($(g.sel).value)); });
+
+  cont.innerHTML =
+    '<div class="cuenta">' + (activos.length
+      ? 'Mostrando <b>' + lista.length + '</b> de ' + total + ' ' + plural(total)
+      : '<b>' + total + '</b> ' + plural(total) + ' registradas') + '</div>' +
+    (activos.length
+      ? '<div class="detalle">Filtros: ' + esc(activos.join('  \u00b7  ')) + '</div>' +
+        '<button class="limpiar" id="btnLimpiar">Limpiar filtros</button>'
+      : '');
+  const b = $('#btnLimpiar');
+  if(b) b.onclick = limpiarFiltros;
+}
+
+function limpiarFiltros(){
+  filtroEstado = '';
+  $('#buscar').value = '';
+  GRUPOS.forEach(g => { $(g.sel).value = ''; });
+  render();
+}
+
+// Panel con cuantas empresas hay por pais, por sector y por tipo de software.
+// Cada chip filtra la tabla al hacerle clic.
+function pintarDesglose(){
+  const cont = $('#desglose');
+  cont.hidden = datos.length === 0;
+  if(datos.length === 0) return;
+  cont.className = 'desglose' + (desgloseAbierto ? '' : ' cerrado');
+
+  const vis = visibles().length;
+  const cab = vis === datos.length
+    ? 'Cu&aacute;ntas empresas llevo &middot; ' + datos.length + ' en total'
+    : 'Cu&aacute;ntas empresas llevo &middot; ' + vis + ' de ' + datos.length + ' con los filtros puestos';
+
+  let html = '<div class="cab" id="cabDesglose" tabindex="0" title="Clic para mostrar u ocultar">' +
+    '<h3>' + cab + '</h3><span class="chevron">' + CHEVRON + '</span></div><div class="cuerpo">';
+
+  GRUPOS.forEach(g => {
+    const filas = conteos(g.campo, visibles(g.campo));
+    const actual = $(g.sel).value;
+    html += '<div class="grupo"><div class="titulo">' + g.titulo + '</div><div class="chips">' +
+      (filas.length
+        ? filas.map(([v, n]) =>
+            '<button type="button" class="chip' + (v === actual ? ' on' : '') + '" data-campo="' +
+            g.campo + '" data-v="' + esc(v) + '">' + esc(ETIQ(v)) +
+            '<span class="cn">' + n + '</span></button>').join('')
+        : '<span class="nada">Nada todavia</span>') +
+      '</div></div>';
+  });
+  cont.innerHTML = html + '</div>';
+
+  cont.querySelectorAll('.chip').forEach(c => {
+    c.onclick = () => {
+      const g = GRUPOS.find(x => x.campo === c.dataset.campo);
+      const el = $(g.sel);
+      el.value = el.value === c.dataset.v ? '' : c.dataset.v;
+      render();
+    };
+  });
+  $('#cabDesglose').onclick = () => {
+    desgloseAbierto = !desgloseAbierto;
+    try { localStorage.setItem('desglose_abierto', desgloseAbierto ? '1' : '0'); } catch(e){}
+    pintarDesglose();
+  };
+}
+
+function celdaProximo(r){
+  if(!r.proximo) return '';
+  const h = hoyISO();
+  const clase = r.proximo < h ? 'vencido' : (r.proximo === h ? 'hoy' : '');
+  const texto = r.proximo < h ? 'Vencido' : (r.proximo === h ? 'Hoy' : fechaBonita(r.proximo));
+  const titulo = fechaBonita(r.proximo);
+  return '<span class="prox ' + clase + '" title="' + titulo + '">' +
+         (clase ? '&#9873; ' : '') + esc(texto) + '</span>';
+}
+function celdaLink(r){
+  if(!r.link) return '';
+  const url = /^https?:\/\//i.test(r.link) ? r.link : 'https://' + r.link;
+  return '<a class="enlace" href="' + esc(url) + '" target="_blank" rel="noopener" title="' + esc(r.link) + '">' +
+    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+    'stroke-linecap="round"><path d="M10 13a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4L11.2 5.4"/>' +
+    '<path d="M14 11a4.5 4.5 0 0 0-6.4 0L5 13.6a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4"/></svg>Abrir</a>';
+}
+function render(){
+  pintarResumen(); pintarFiltros();
+
+  $('#thead').innerHTML = COLUMNAS.map(c =>
+    '<th data-k="' + c.k + '">' + c.t + '<span class="arr">' +
+    (orden.k === c.k ? (orden.dir === 1 ? ' &#9650;' : ' &#9660;') : '') + '</span></th>'
+  ).join('') + '<th style="cursor:default"></th>';
+
+  $('#thead').querySelectorAll('th[data-k]').forEach(th => {
+    th.onclick = () => {
+      const k = th.dataset.k;
+      orden = { k: k, dir: orden.k === k ? -orden.dir : 1 };
+      render();
+    };
+  });
+
+  const lista = visibles();
+  pintarAviso(); pintarConteo(lista); pintarDesglose();
+  $('#tbody').innerHTML = lista.map(r => {
+    const e = ESTADOS.find(x => x.id === r.estado) || ESTADOS[0];
+    const v = r.verificacion || '';
+    return '<tr data-id="' + r.id + '">' +
+      '<td class="fecha">' + esc(fechaBonita(r.fecha)) + '</td>' +
+      '<td><div class="empresa"><span class="avatar" style="background:' + colorAvatar(r.empresa) + '">' +
+        inicial(r.empresa) + '</span><b>' + esc(r.empresa) + '</b></div></td>' +
+      '<td>' + esc(r.pais) + '</td>' +
+      '<td>' + esc(r.sector) + '</td>' +
+      '<td>' + esc(r.contacto) + '</td>' +
+      '<td>' + esc(r.cargo) + '</td>' +
+      '<td>' + (r.correo ? '<a class="mail" href="mailto:' + esc(r.correo) + '">' + esc(r.correo) + '</a>' : '') + '</td>' +
+      '<td><span class="verif ' + v + '" data-a="verif" title="Clic para cambiar: sin revisar, valido, dudoso, invalido">' +
+        VERIF[v] + '</span></td>' +
+      '<td>' + celdaProximo(r) + '</td>' +
+      '<td><span class="badge" style="background:rgba(' + e.rgb + ',.14);color:' + e.color + '">' +
+        '<span class="punto" style="background:' + e.color + '"></span>' + esc(e.id) + '</span></td>' +
+      '<td>' + (r.tipo ? '<span class="tipo">' + esc(r.tipo) + '</span>' : '') + '</td>' +
+      '<td>' + celdaLink(r) + '</td>' +
+      '<td class="fecha">' + esc(reunionBonita(r.reunion)) + '</td>' +
+      '<td class="notas">' + esc(r.notas) + '</td>' +
+      '<td><div class="acts"><button data-a="edit">Editar</button>' +
+      '<button data-a="del" class="danger">Borrar</button></div></td></tr>';
+  }).join('');
+
+  $('#proceso').hidden = datos.length > 0;
+  $('#vacio').hidden   = !(datos.length > 0 && lista.length === 0);
+
+  const agendadas = datos.filter(r => r.estado === 'Reunión agendada').length;
+  const seguir    = datos.filter(aSeguir).length;
+  $('#subtitulo').textContent = datos.length + ' empresa(s) en seguimiento  ·  ' + agendadas +
+    ' reunión(es) agendada(s)  ·  ' + seguir + ' por dar seguimiento  ·  ' + lista.length + ' en pantalla';
+}
+
+/* ---------- formulario ---------- */
+function abrirForm(id){
+  editandoId = id || null;
+  const r = id ? datos.find(x => x.id === id) : null;
+  $('#dlgTitulo').textContent = r ? 'Editar contacto' : 'Nuevo contacto';
+  const f = $('#frm');
+  f.reset();
+  for(const k of CAMPOS) if(f[k]) f[k].value = r ? (r[k] || '') : '';
+  if(!r){
+    f.fecha.value  = hoyISO();
+    f.estado.value = ESTADOS[0].id;
+  }
+  $('#dlg').showModal();
+  setTimeout(() => f.empresa.focus(), 60);
+}
+
+/* ---------- arranque ---------- */
+$('#selEstado').innerHTML = ESTADOS.map(e => '<option>' + esc(e.id) + '</option>').join('');
+
+$('#btnNuevo').onclick    = () => abrirForm(null);
+$('#lnkNuevo').onclick    = () => abrirForm(null);
+$('#btnCancelar').onclick = () => $('#dlg').close();
+$('#buscar').oninput      = render;
+$('#fSector').onchange    = render;
+$('#fPais').onchange      = render;
+$('#fTipo').onchange      = render;
+$('#btnVincular').onclick = () => ($('#btnVincular').dataset.reanudar ? reanudarArchivo() : vincularArchivo());
+$('#btnValidar').onclick  = validarTodos;
+$('#btnExportCsv').onclick  = () => descargar('agenda-comercial-' + sello() + '.csv',  aCSV(visibles()), 'text/csv;charset=utf-8');
+$('#btnExportJson').onclick = () => {
+  descargar('agenda-comercial-' + sello() + '.json', JSON.stringify(datos, null, 2), 'application/json');
+  try { localStorage.setItem(CLAVE_COPIA, hoyISO()); } catch(e){}
+  render();
+};
+$('#btnImportar').onclick   = () => $('#fileInput').click();
+$('#lnkImportar').onclick   = () => $('#fileInput').click();
+
+$('#frm').onsubmit = ev => {
+  const d = Object.fromEntries(new FormData(ev.target).entries());
+  if(editandoId){
+    Object.assign(datos.find(x => x.id === editandoId), d);
+  } else {
+    datos.push(Object.assign({ id: uid() }, d));
+  }
+  guardar(); render();
+  toast(editandoId ? 'Contacto actualizado.' : 'Contacto agregado.');
+  editandoId = null;
+};
+
+$('#tbody').onclick = ev => {
+  const fila = ev.target.closest('tr');
+  if(!fila) return;
+  const id = fila.dataset.id;
+  const marca = ev.target.closest('[data-a]');
+  if(!marca) return;
+
+  if(marca.dataset.a === 'verif'){
+    const r = datos.find(x => x.id === id);
+    r.verificacion = CICLO[(CICLO.indexOf(r.verificacion || '') + 1) % CICLO.length];
+    guardar(); render();
+    return;
+  }
+  if(marca.dataset.a === 'edit') return abrirForm(id);
+  if(marca.dataset.a === 'del'){
+    const r = datos.find(x => x.id === id);
+    if(confirm('Borrar el contacto de "' + (r.empresa || r.contacto || 'sin nombre') + '"?')){
+      datos = datos.filter(x => x.id !== id);
+      guardar(); render(); toast('Contacto borrado.');
+    }
+  }
+};
+
+/* ---------- importar: leer, preguntar, aplicar ---------- */
+const ETIQUETA = {}; COLUMNAS.forEach(c => ETIQUETA[c.k] = c.t);
+const VERIF_TXT = { ok:'Válido', duda:'Dudoso', no:'Inválido', '':'sin revisar' };
+const MAX_LISTA = 40;   // cuantas empresas se enumeran en la ventana
+let planPendiente = null;
+
+function comoTexto(k, v){
+  if(!v) return '(vacío)';
+  return k === 'verificacion' ? (VERIF_TXT[v] || v) : v;
+}
+function mostrarConfirmacion(plan){
+  planPendiente = plan;
+  const partes = [];
+  if(plan.nuevas.length) partes.push('<b>' + plan.nuevas.length + '</b> empresa(s) nueva(s) por agregar');
+  partes.push('<b>' + plan.cambios.length + '</b> por actualizar');
+  if(plan.iguales)  partes.push('<b>' + plan.iguales + '</b> sin ningún cambio');
+  if(plan.ambiguas.length) partes.push('<b>' + plan.ambiguas.length + '</b> sin tocar por empresa repetida');
+  $('#impResumen').innerHTML = 'El archivo trae ' + partes.join(', ') + '.';
+
+  // Bloque de repetidas: nombre de la empresa del archivo y las fichas tuyas
+  // con las que choco, para que sepas a cual le falta el correo.
+  $('#impRepBloque').hidden = !plan.ambiguas.length;
+  if(plan.ambiguas.length){
+    const rep = plan.ambiguas.slice(0, MAX_LISTA).map(a => {
+      const quienes = a.choques.map(f =>
+        esc(f.contacto || f.correo || '(ficha sin contacto ni correo)') +
+        (f.contacto && f.correo ? ' &middot; ' + esc(f.correo) : '')).join('<br>');
+      return '<div class="imp-emp"><b>' + esc(a.fila.empresa || a.fila.contacto || a.fila.correo || '(sin nombre)') + '</b>' +
+        '<div class="imp-nota">Choca con ' + a.choques.length + ' ficha(s) tuya(s):<br>' +
+        (quienes || '&mdash;') + '</div></div>';
+    }).join('');
+    const masRep = plan.ambiguas.length - MAX_LISTA;
+    $('#impRepetidas').innerHTML = rep + (masRep > 0 ? '<div class="imp-mas">y ' + masRep + ' más…</div>' : '');
+  }
+
+  // Cuando no hay nada que pisar no hay decision que tomar: se oculta ese bloque
+  // y el boton de reemplazar, y queda un solo boton para seguir.
+  const hayPisadas = plan.pisadas.length > 0;
+  $('#impPisaBloque').hidden = !hayPisadas;
+  $('#btnImpReemplazar').hidden = !hayPisadas;
+  $('#btnImpVacios').textContent = hayPisadas ? 'No, solo llenar lo vacío' : 'Entendido, importar';
+
+  const lista = plan.pisadas.slice(0, MAX_LISTA).map(c => {
+    const campos = c.d.filter(x => x.pisa).map(x =>
+      '<div class="imp-campo"><span class="et">' + esc(ETIQUETA[x.k] || x.k) + '</span>' +
+      '<span class="antes">' + esc(comoTexto(x.k, x.antes)) + '</span>' +
+      '<span>&rarr;</span><span class="ahora">' + esc(comoTexto(x.k, x.ahora)) + '</span></div>').join('');
+    return '<div class="imp-emp"><b>' + esc(c.ficha.empresa || c.ficha.contacto || c.ficha.correo) + '</b>' + campos + '</div>';
+  }).join('');
+  const resto = plan.pisadas.length - MAX_LISTA;
+  $('#impLista').innerHTML = lista + (resto > 0 ? '<div class="imp-mas">y ' + resto + ' empresa(s) más…</div>' : '');
+  $('#dlgImp').showModal();
+}
+function finalizarImport(res){
+  guardar(); render();
+  const partes = [];
+  if(res.nuevos)       partes.push(res.nuevos + ' empresa(s) nueva(s)');
+  if(res.actualizados) partes.push(res.actualizados + ' actualizada(s)');
+  if(res.iguales)      partes.push(res.iguales + ' sin cambios');
+  if(res.ambiguas)     partes.push(res.ambiguas + ' sin tocar por empresa repetida: agrégales la columna Correo');
+  toast(partes.length ? 'Listo: ' + partes.join(', ') + '.' : 'No se encontró ninguna fila para importar.');
+}
+function cerrarImp(){ $('#dlgImp').close(); planPendiente = null; }
+$('#btnImpCancelar').onclick   = () => { cerrarImp(); toast('Importación cancelada. No se cambió nada.'); };
+$('#btnImpVacios').onclick     = () => { const p = planPendiente; cerrarImp(); finalizarImport(aplicarPlan(p, false)); };
+$('#btnImpReemplazar').onclick = () => { const p = planPendiente; cerrarImp(); finalizarImport(aplicarPlan(p, true)); };
+$('#dlgImp').addEventListener('cancel', ev => { ev.preventDefault(); $('#btnImpCancelar').click(); });
+
+$('#fileInput').onchange = async ev => {
+  const file = ev.target.files[0];
+  if(!file) return;
+  try{
+    const texto = await file.text();
+    const filas = file.name.toLowerCase().endsWith('.json') ? leerJSON(texto) : leerCSV(texto);
+    const plan = armarPlan(filas);
+    // Se muestra la ventana cuando el archivo pisaria algo que ya tenias escrito
+    // o cuando hubo empresas repetidas que hay que enseñarte. Si unicamente agrega
+    // empresas o llena casillas vacias, entra directo.
+    if(plan.pisadas.length || plan.ambiguas.length) mostrarConfirmacion(plan);
+    else finalizarImport(aplicarPlan(plan, false));
+  }catch(e){
+    toast('No se pudo leer el archivo: ' + e.message);
+  }
+  ev.target.value = '';
+};
+
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'n'){ e.preventDefault(); abrirForm(null); }
+});
+
+cargar();
+render();
+marcar(datos.length ? 'Tus datos estan guardados' : 'Lista para empezar');
+restaurarArchivo();
+conectarBaseDatos();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Datos personales: nunca se suben
+agenda-comercial.json
+agenda-copias/
+*.csv
+node_modules/
+.env
