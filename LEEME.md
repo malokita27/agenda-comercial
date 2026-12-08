@@ -91,7 +91,7 @@ servicio**. Se puede conectar si consigues la clave — dime y lo dejo listo.
 **1. El archivo es la base de datos.** Si abres la app con `iniciar.bat`, tus
 contactos viven en un archivo plano:
 
-    C:\Users\monik\OneDrive\Documents\agenda-comercial.json
+    %USERPROFILE%\OneDrive\Documents\agenda-comercial.json
 
 Cada cambio que hagas se escribe ahí solo — no hay que apretar nada, ni dar
 permisos, ni descargar nada. El indicador a la derecha de los filtros lo confirma:
